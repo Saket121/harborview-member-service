@@ -37,6 +37,12 @@ public class AdminController {
         this.mergeAuditRepo = mergeAuditRepo;
     }
 
+    /** Redirects root path to the admin dashboard. */
+    @GetMapping("/")
+    public String root() {
+        return "redirect:/admin";
+    }
+
     /** Renders the admin dashboard with per-tenant statistics and recent activity. */
     @GetMapping("/admin")
     public String admin(Model model) {

@@ -1,5 +1,8 @@
 # Harborview Member Service
 
+**Repository**: https://github.com/YOUR_USERNAME/harborview-member-service
+**Live URL**: https://harborview-member-service.onrender.com
+
 Idempotent ingest-and-merge service for Harborview Health Partners Plan member exports. Ingests paginated member JSON exports and claims, merges duplicates into consent-aware golden records, and serves a prioritised worklist per care manager.
 
 ## Run Steps
