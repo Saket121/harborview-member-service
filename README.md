@@ -115,8 +115,6 @@ All `/api/**` endpoints require `X-Tenant-Id` header. Harborview is tenant 1.
 
 **What H2 gives up**: No concurrent writes from multiple processes, no crash durability, no replication. PostgreSQL adds WAL-based recovery, read replicas for the worklist query path, and connection pooling via PgBouncer. Trade-off: more operational overhead and cost, but necessary at scale.
 
-(~220 words)
-
 ## AI-Usage Note
 
 **Tools used**: Kiro (Claude) as a design and reasoning partner.
@@ -124,5 +122,3 @@ All `/api/**` endpoints require `X-Tenant-Id` header. Harborview is tenant 1.
 **How AI was used**: Discussed merge strategy tradeoffs (event-time vs. arrival-order conflict resolution, conservative vs. aggressive fuzzy matching thresholds). Used it to reason through the Corvana API schema and understand the relationship between member_key, snapshot_date, and contact timestamps. Asked it to review my HIPAA/PHI compliance approach — it flagged a gap in the original plan where quarantine alerts would have included member names. Also used it to think through the priority scoring formula weightings and the idempotency design (file-hash vs. record-level dedup).
 
 **What I did myself**: All code — entities, services, controllers, tests, Dockerfile. Domain analysis of the 5 export files to find the 3 duplicate pairs (Bill/William Underhill, Alex/Alejandro Rasmussen, Liz/Elizabeth Hollingsworth), 2 future-dated timestamps, and 4 bad phone numbers. Designed and implemented the two-phase merge pipeline, the nickname resolver, and the worklist priority engine. Wrote the kickoff questions and caught the PHI-to-console compliance trap.
-
-(~150 words)
