@@ -117,7 +117,7 @@ All `/api/**` endpoints require `X-Tenant-Id` header. Harborview is tenant 1.
 
 ## AI-Usage Note
 
-**Tools used**: Kiro (Claude) as a design and reasoning partner.
+**Tools used**: Claude as a design and reasoning partner.
 
 **How AI was used**: Discussed merge strategy tradeoffs (event-time vs. arrival-order conflict resolution, conservative vs. aggressive fuzzy matching thresholds). Used it to reason through the Corvana API schema and understand the relationship between member_key, snapshot_date, and contact timestamps. Asked it to review my HIPAA/PHI compliance approach — it flagged a gap in the original plan where quarantine alerts would have included member names. Also used it to think through the priority scoring formula weightings and the idempotency design (file-hash vs. record-level dedup).
 
