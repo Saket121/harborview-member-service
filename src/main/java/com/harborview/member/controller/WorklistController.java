@@ -9,6 +9,8 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 /**
  * Returns prioritised worklists for care managers.
  */
@@ -32,5 +34,18 @@ public class WorklistController {
         Page<WorklistEntryDto> worklist = worklistService.getWorklist(
                 tenantId, careManager, PageRequest.of(page, size));
         return ResponseEntity.ok(worklist);
+    }
+
+    /**
+     * Today's 20: the top 20 members a care manager should call today.
+     * Members with urgent near-deadline gaps (CBP, COL-E closing Dec 31)
+     * rank first. Within each tier, existing priority scoring applies.
+     */
+    @GetMapping("/today")
+    public ResponseEntity<List<WorklistEntryDto>> getTodaysTwenty(
+            @RequestParam String careManager) {
+        Long tenantId = TenantContext.getTenantId();
+        List<WorklistEntryDto> today = worklistService.getTodaysTwenty(tenantId, careManager);
+        return ResponseEntity.ok(today);
     }
 }

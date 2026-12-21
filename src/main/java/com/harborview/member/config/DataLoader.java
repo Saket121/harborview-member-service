@@ -3,6 +3,7 @@ package com.harborview.member.config;
 import com.harborview.member.entity.Tenant;
 import com.harborview.member.repository.TenantRepository;
 import com.harborview.member.service.IngestService;
+import com.harborview.member.service.MergeService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationArguments;
@@ -23,6 +24,7 @@ public class DataLoader implements ApplicationRunner {
 
     private final TenantRepository tenantRepo;
     private final IngestService ingestService;
+    private final MergeService mergeService;
 
     @Override
     public void run(ApplicationArguments args) {
@@ -35,6 +37,9 @@ public class DataLoader implements ApplicationRunner {
         Long tenantId = tenant.getId();
         ingestMemberPages(tenantId);
         ingestClaims(tenantId);
+
+        // Recompute urgent gap flags for all existing records
+        mergeService.recomputeUrgentGaps(tenantId);
 
         log.info("Data loading complete for tenant: harborview (id={})", tenantId);
     }

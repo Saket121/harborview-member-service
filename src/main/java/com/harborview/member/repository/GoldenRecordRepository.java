@@ -42,4 +42,17 @@ public interface GoldenRecordRepository extends JpaRepository<GoldenRecord, Long
         Pageable pageable);
 
     List<GoldenRecord> findByTenantId(Long tenantId);
+
+    // Today's 20: urgent gap members first (tier), then by priority score within each tier.
+    // Same filters as the regular worklist.
+    @Query("SELECT g FROM GoldenRecord g WHERE g.tenantId = :tenantId "
+         + "AND g.doNotContact = false "
+         + "AND g.enrollmentStatus = 'active' "
+         + "AND g.careManager = :careManager "
+         + "AND g.openGaps IS NOT NULL AND g.openGaps <> '[]' "
+         + "ORDER BY g.urgentGap DESC, g.priorityScore DESC")
+    List<GoldenRecord> findTodaysTwenty(
+        @Param("tenantId") Long tenantId,
+        @Param("careManager") String careManager,
+        Pageable pageable);
 }

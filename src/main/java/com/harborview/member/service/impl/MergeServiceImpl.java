@@ -1,5 +1,6 @@
 package com.harborview.member.service.impl;
 
+import com.harborview.member.constant.GapDeadline;
 import com.harborview.member.constant.RiskLevel;
 import com.harborview.member.dto.MemberRecordDto;
 import com.harborview.member.entity.GoldenRecord;
@@ -147,6 +148,8 @@ public class MergeServiceImpl implements MergeService {
 
         existing.setSnapshotDate(snapshotDate);
         existing.setPriorityScore(calculatePriority(existing));
+        existing.setUrgentGap(GapDeadline.hasUrgentGap(
+                mapper.parseJsonList(existing.getOpenGaps()), LocalDate.now()));
         goldenRecordRepo.save(existing);
 
         // Audit trail
@@ -193,6 +196,8 @@ public class MergeServiceImpl implements MergeService {
         gr.setEnrollmentStatus(incoming.enrollmentStatus());
         gr.setSnapshotDate(snapshotDate);
         gr.setPriorityScore(calculatePriority(gr));
+        gr.setUrgentGap(GapDeadline.hasUrgentGap(
+                incoming.openGaps() != null ? incoming.openGaps() : List.of(), LocalDate.now()));
         goldenRecordRepo.save(gr);
     }
 
@@ -262,5 +267,21 @@ public class MergeServiceImpl implements MergeService {
     @Override
     public String toJson(List<String> list) {
         return mapper.toJson(list);
+    }
+
+    @Override
+    public void recomputeUrgentGaps(Long tenantId) {
+        LocalDate today = LocalDate.now();
+        List<GoldenRecord> all = goldenRecordRepo.findByTenantId(tenantId);
+        int updated = 0;
+        for (GoldenRecord gr : all) {
+            boolean urgent = GapDeadline.hasUrgentGap(mapper.parseJsonList(gr.getOpenGaps()), today);
+            if (!Boolean.valueOf(urgent).equals(gr.getUrgentGap())) {
+                gr.setUrgentGap(urgent);
+                goldenRecordRepo.save(gr);
+                updated++;
+            }
+        }
+        log.info("Recomputed urgent_gap flags for tenant {}: {} records updated", tenantId, updated);
     }
 }

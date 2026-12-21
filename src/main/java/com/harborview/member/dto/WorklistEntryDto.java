@@ -13,6 +13,7 @@ public record WorklistEntryDto(
     String lastName,
     String riskLevel,
     List<String> openGaps,
+    boolean urgentGap,
     Instant lastContactAt,
     String lastContactOutcome,
     int priorityScore,

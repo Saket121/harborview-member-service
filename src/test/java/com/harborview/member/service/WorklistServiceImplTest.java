@@ -83,7 +83,7 @@ class WorklistServiceImplTest {
     private WorklistEntryDto buildEntry(GoldenRecord gr) {
         return new WorklistEntryDto(
                 gr.getGoldenId(), gr.getFirstName(), gr.getLastName(),
-                gr.getRiskLevel(), List.of("CBP"), Instant.now(),
+                gr.getRiskLevel(), List.of("CBP"), true, Instant.now(),
                 "reached", gr.getPriorityScore(), "(407) 555-0100", "en");
     }
 }

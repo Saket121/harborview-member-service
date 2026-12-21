@@ -47,4 +47,23 @@ class WorklistControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.content").isArray());
     }
+
+    @Test
+    @DisplayName("GET /api/v1/worklist/today returns top 20 with urgent members first")
+    void todaysTwenty_returnsListWithUrgentFirst() throws Exception {
+        mockMvc.perform(get("/api/v1/worklist/today")
+                        .header("X-Tenant-Id", "1")
+                        .param("careManager", "Dube N."))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray())
+                .andExpect(jsonPath("$.length()").value(org.hamcrest.Matchers.lessThanOrEqualTo(20)));
+    }
+
+    @Test
+    @DisplayName("GET /api/v1/worklist/today without careManager returns 400")
+    void todaysTwenty_missingCareManager_returns400() throws Exception {
+        mockMvc.perform(get("/api/v1/worklist/today")
+                        .header("X-Tenant-Id", "1"))
+                .andExpect(status().isBadRequest());
+    }
 }

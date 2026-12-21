@@ -68,6 +68,7 @@ public class GoldenRecordMapper {
                 gr.getLastName(),
                 gr.getRiskLevel(),
                 gaps,
+                Boolean.TRUE.equals(gr.getUrgentGap()),
                 gr.getLastContactAt(),
                 gr.getLastContactOutcome(),
                 gr.getPriorityScore() != null ? gr.getPriorityScore() : 0,

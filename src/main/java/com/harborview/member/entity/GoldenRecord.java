@@ -95,4 +95,8 @@ public class GoldenRecord extends BaseEntity {
     /** Computed priority score for worklist ordering. */
     @Column(name = "priority_score")
     private Integer priorityScore;
+
+    /** True when this member has at least one gap closing within 30 days of measure year end. */
+    @Column(name = "urgent_gap")
+    private Boolean urgentGap;
 }

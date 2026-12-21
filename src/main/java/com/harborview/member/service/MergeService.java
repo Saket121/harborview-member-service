@@ -26,4 +26,10 @@ public interface MergeService {
     List<String> parseJsonList(String json);
 
     String toJson(List<String> list);
+
+    /**
+     * Recomputes the urgent_gap flag on all golden records for the given tenant.
+     * Called after data load to ensure no stale records.
+     */
+    void recomputeUrgentGaps(Long tenantId);
 }
